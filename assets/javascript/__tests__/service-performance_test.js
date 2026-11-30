@@ -1,14 +1,10 @@
-import { expect, describe, test, beforeEach } from '@jest/globals'
+import { beforeEach, describe, expect, test } from '@jest/globals';
 
-import { initButtons, getUrlParameter } from '../service-performance.js'
+import { getUrlParameter, initButtons } from '../service-performance.js';
 
 describe('when rendering service performance in Welsh', () => {
   beforeEach(() => {
-    window.history.pushState(
-      {},
-      '',
-      '/service-performance?lang=cy'
-    )
+    window.history.pushState({}, '', '/service-performance?lang=cy');
 
     document.body.innerHTML =
       '<h2 class="govuk-heading-l">Data domestig – adeilad presennol (RdSAP)</h2>' +
@@ -79,35 +75,37 @@ describe('when rendering service performance in Welsh', () => {
       '      </div>' +
       '    </div>' +
       '  </div>' +
-      '</div>'
-  })
+      '</div>';
+  });
 
   test('gets the language from the query string', () => {
-    expect(getUrlParameter('lang')).toBe('cy')
-  })
+    expect(getUrlParameter('lang')).toBe('cy');
+  });
 
   test('the text of the open all buttons is translated into Welsh', () => {
-    initButtons()
-    expect(document.getElementById('button_1').querySelector('.govuk-accordion__show-all-text').innerHTML).toBe('Dangos pob adran <span class="govuk-visually-hidden">sy’n ymwneud â Data domestig – adeilad presennol (RdSAP)</span>')
-    expect(document.getElementById('button_2').querySelector('.govuk-accordion__show-all-text').innerHTML).toBe('Dangos pob adran <span class="govuk-visually-hidden">sy’n ymwneud â Data domestig – adeilad newydd (SAP)</span>')
-  })
+    initButtons();
+    expect(document.getElementById('button_1').querySelector('.govuk-accordion__show-all-text').innerHTML).toBe(
+      'Dangos pob adran <span class="govuk-visually-hidden">sy’n ymwneud â Data domestig – adeilad presennol (RdSAP)</span>',
+    );
+    expect(document.getElementById('button_2').querySelector('.govuk-accordion__show-all-text').innerHTML).toBe(
+      'Dangos pob adran <span class="govuk-visually-hidden">sy’n ymwneud â Data domestig – adeilad newydd (SAP)</span>',
+    );
+  });
 
   test('the button for the show all action is triggered to change to Welsh', () => {
-    initButtons()
-    const button = document.getElementById('button_1')
-    button.ariaExpanded = true
-    button.click()
-    expect(button.querySelector('.govuk-accordion__show-all-text').innerHTML).toBe('Dangos pob adran <span class="govuk-visually-hidden">sy’n ymwneud â Data domestig – adeilad presennol (RdSAP)</span>')
-  })
-})
+    initButtons();
+    const button = document.getElementById('button_1');
+    button.ariaExpanded = true;
+    button.click();
+    expect(button.querySelector('.govuk-accordion__show-all-text').innerHTML).toBe(
+      'Dangos pob adran <span class="govuk-visually-hidden">sy’n ymwneud â Data domestig – adeilad presennol (RdSAP)</span>',
+    );
+  });
+});
 
 describe('when rendering service performance in English', () => {
   beforeEach(() => {
-    window.history.pushState(
-      {},
-      '',
-      '/service-performance'
-    )
+    window.history.pushState({}, '', '/service-performance');
 
     document.body.innerHTML =
       '<h2 class="govuk-heading-l">Domestic data – existing building (RdSAP)</h2>' +
@@ -178,24 +176,30 @@ describe('when rendering service performance in English', () => {
       '      </div>' +
       '    </div>' +
       '  </div>' +
-      '</div>'
-  })
+      '</div>';
+  });
 
   test('gets the language from the query string', () => {
-    expect(getUrlParameter('lang')).toBeFalsy()
-  })
+    expect(getUrlParameter('lang')).toBeFalsy();
+  });
 
   test('the text of the open all buttons is translated', () => {
-    initButtons()
-    expect(document.getElementById('button_1').querySelector('.govuk-accordion__show-all-text').innerHTML).toBe('Show all sections <span class="govuk-visually-hidden">related to Domestic data – existing building (RdSAP)</span>')
-    expect(document.getElementById('button_2').querySelector('.govuk-accordion__show-all-text').innerHTML).toBe('Show all sections <span class="govuk-visually-hidden">related to Domestic data – new building (SAP)</span>')
-  })
+    initButtons();
+    expect(document.getElementById('button_1').querySelector('.govuk-accordion__show-all-text').innerHTML).toBe(
+      'Show all sections <span class="govuk-visually-hidden">related to Domestic data – existing building (RdSAP)</span>',
+    );
+    expect(document.getElementById('button_2').querySelector('.govuk-accordion__show-all-text').innerHTML).toBe(
+      'Show all sections <span class="govuk-visually-hidden">related to Domestic data – new building (SAP)</span>',
+    );
+  });
 
   test('the buttons have the event to change', () => {
-    initButtons()
-    const button = document.getElementById('button_1')
-    button.ariaExpanded = true
-    button.click()
-    expect(button.querySelector('.govuk-accordion__show-all-text').innerHTML).toBe('Show all sections <span class="govuk-visually-hidden">related to Domestic data – existing building (RdSAP)</span>')
-  })
-})
+    initButtons();
+    const button = document.getElementById('button_1');
+    button.ariaExpanded = true;
+    button.click();
+    expect(button.querySelector('.govuk-accordion__show-all-text').innerHTML).toBe(
+      'Show all sections <span class="govuk-visually-hidden">related to Domestic data – existing building (RdSAP)</span>',
+    );
+  });
+});
