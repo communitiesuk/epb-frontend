@@ -114,12 +114,12 @@ const cookieConsent = (tagId, _, gtag, resolvers) => {
       const yearInMilliseconds = 365 * 24 * 60 * 60 * 1000;
       const date = new Date();
       date.setTime(date.getTime() + yearInMilliseconds);
-      const expires = '; expires=' + date.toUTCString();
-      document.cookie = name + '=' + value + expires + '; path=/ ; SameSite=Strict; ';
+      const expires = `; expires=${date.toUTCString()}`;
+      document.cookie = `${name}=${value}${expires}; path=/ ; SameSite=Strict; `;
     },
 
     read: (name) => {
-      const nameEQ = name + '=';
+      const nameEQ = `${name}=`;
       const ca = document.cookie.split(';');
       for (let i = 0; i < ca.length; i++) {
         let c = ca[i];
@@ -135,16 +135,16 @@ const cookieConsent = (tagId, _, gtag, resolvers) => {
       for (let i = 0; i < cookies.length; i++) {
         if (cookies[i].startsWith('_ga')) {
           const expDate = new Date();
-          const name = cookies[i].split('=')[0] + '=';
-          const value = cookies[i].split('=')[1] + ';';
+          const name = `${cookies[i].split('=')[0]}=`;
+          const value = `${cookies[i].split('=')[1]};`;
 
-          const expires = ' expires=' + expDate.toUTCString() + ';';
+          const expires = ` expires=${expDate.toUTCString()};`;
           const path = ' path=/;';
           let domain;
           if (window.location.hostname.includes('communities')) {
-            domain = ' domain=' + window.location.hostname.split('.').slice(-3).join('.') + ';';
+            domain = ` domain=${window.location.hostname.split('.').slice(-3).join('.')};`;
           } else {
-            domain = ' domain=' + '.' + window.location.hostname + ';';
+            domain = ` domain=.${window.location.hostname};`;
           }
           document.cookie = name + value + expires + path + domain;
         }
