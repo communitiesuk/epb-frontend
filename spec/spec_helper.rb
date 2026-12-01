@@ -191,5 +191,5 @@ RSpec.configure do |config|
     end
   end
 
-  config.after(:each, :journey) { Capybara.reset_sessions! }
+  config.before(:each, :journey) { Capybara.reset_sessions! }
 end
