@@ -486,6 +486,6 @@ module Helpers
   end
 
   def feedback_url
-    "https://forms.cloud.microsoft/e/fhsPZ6MnDd"
+    "https://forms.cloud.microsoft/e/KX25htGMX5"
   end
 end
