@@ -139,6 +139,7 @@ RSpec.configure do |config|
 
   config.before { I18n.locale = I18n.default_locale }
   config.before { OauthStub.token }
+  config.after { Timecop.return }
 end
 
 RSpec::Matchers.define(:redirect_to) do |path|
