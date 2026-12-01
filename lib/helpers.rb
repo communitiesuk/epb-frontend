@@ -484,4 +484,8 @@ module Helpers
   def safe_join(array, html)
     array.map { CGI.escapeHTML(it) }.join(html)
   end
+
+  def feedback_url
+    "https://forms.cloud.microsoft/e/fhsPZ6MnDd"
+  end
 end
