@@ -1,11 +1,6 @@
 # frozen_string_literal: true
 
 describe "Journey::CookieBanner", :journey, type: :feature do
-  before do
-    # Clear the cookies
-    Capybara.reset_sessions!
-  end
-
   shared_examples "there is a cookie banner" do
     let(:banner_accept) { "You’ve accepted analytics cookies" }
     let(:banner_reject) { "You’ve rejected analytics cookies" }

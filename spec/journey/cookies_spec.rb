@@ -1,11 +1,6 @@
 # frozen_string_literal: true
 
 describe "Journey::CookiesOnOurService", :journey, type: :feature do
-  before do
-    # Clear the cookies
-    Capybara.reset_sessions!
-  end
-
   shared_examples "a cookie choices page" do
     let(:analytics_script_host) { "https://www.googletagmanager.com/" }
 
