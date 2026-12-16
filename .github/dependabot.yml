@@ -8,6 +8,8 @@ updates:
       minor-and-patch:
         applies-to: version-updates
         patterns: [ "*" ]
+        exclude-patterns:
+          - "rubocop*"
         update-types: [ "minor", "patch" ]
     allow:
       - dependency-type: all   # includes direct and indirect dependencies
