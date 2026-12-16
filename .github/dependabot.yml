@@ -4,6 +4,11 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: [ "*" ]
+        update-types: [ "minor", "patch" ]
     allow:
       - dependency-type: all   # includes direct and indirect dependencies
 
@@ -12,6 +17,11 @@ updates:
     schedule:
       interval: "weekly"
       day: "monday"
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: [ "*" ]
+        update-types: [ "minor", "patch" ]
 
   - package-ecosystem: 'github-actions'
     directory: '/'
