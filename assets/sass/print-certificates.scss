@@ -1,6 +1,6 @@
 // print CSS rules for all certificates except DEC (which needs to be displayed on a wall)
 
-@use "./node_modules/govuk-frontend/dist/govuk/index" as * with (
+@use "govuk-frontend/dist/govuk/index" as * with (
   $govuk-global-styles: true,
   $govuk-assets-path: ''
 );

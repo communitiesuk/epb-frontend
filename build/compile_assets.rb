@@ -1,12 +1,21 @@
 # frozen_string_literal: true
 
 require "fileutils"
-require "sassc-embedded"
+require "sass-embedded"
 
 def build_sass(source, destination)
-  scss = File.read(source)
-  css = SassC::Engine.new(scss, style: :compressed, silence_deprecations: %w[import]).render
+  result = Sass.compile(
+    source,
+    style: :compressed,
+    source_map: true,
+    source_map_include_sources: true,
+    silence_deprecations: %w[import],
+    load_paths: ["./node_modules", "."],
+  )
+  css = result.css
+  css += "\n/*# sourceMappingURL=#{File.basename(destination)}.map */\n"
   File.write(destination, css)
+  File.write("#{destination}.map", result.source_map)
 end
 
 assets_version_file = File.join(__dir__, "../ASSETS_VERSION")
