@@ -30,9 +30,9 @@
     "test": "NODE_OPTIONS='--experimental-vm-modules' NODE_NO_WARNINGS=1 jest"
   },
   "overrides": {
-    "jsdom": "31.0.1",
-    "cross-spawn": "7.1.2",
+    "jsdom": "31.3.0",
     "glob": "14.0.7",
-    "minimatch": "11.0.10"
+    "minimatch": "11.0.10",
+    "parse5": "8.1.1"
   }
 }
