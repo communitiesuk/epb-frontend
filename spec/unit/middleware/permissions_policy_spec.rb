@@ -36,6 +36,16 @@ describe Middleware::PermissionsPolicy do
       expect(headers["cross-origin-embedder-policy"]).to eq "require-corp"
     end
 
+    it "includes the cross-origin-resource-policy header" do
+      _, headers, = middleware.call(nil)
+      expect(headers["cross-origin-resource-policy"]).to eq "same-origin"
+    end
+
+    it "includes the cross-origin-opener-policy header" do
+      _, headers, = middleware.call(nil)
+      expect(headers["cross-origin-opener-policy"]).to eq "same-origin"
+    end
+
     it "the header do not include the deprecated keys 'x-frame-options' and 'x-xss-protection'" do
       _, headers, = middleware.call(nil)
       expect(headers.keys).not_to include("x-frame-options", "x-xss-protection")

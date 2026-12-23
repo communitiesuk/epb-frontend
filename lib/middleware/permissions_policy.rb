@@ -14,6 +14,8 @@ module Middleware
       headers["referrer-policy"] = "strict-origin-when-cross-origin"
       headers["strict-transport-security"] = "max-age=300; includeSubDomains; preload"
       headers["cross-origin-embedder-policy"] = "require-corp"
+      headers["cross-origin-resource-policy"] = "same-origin"
+      headers["cross-origin-opener-policy"] = "same-origin"
       headers.delete "x-frame-options"
       headers.delete "x-xss-protection"
       [status, headers, body]
