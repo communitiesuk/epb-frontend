@@ -57,6 +57,7 @@ end
 ENV['SCRIPT_NONCE'] = SecureRandom.random_number(16**10).to_s(16).rjust(10, "0") if ENV['SCRIPT_NONCE'].nil?
 
 csp_options = {
+  base_uri: "'none'",
   script_src: "'nonce-#{ENV['SCRIPT_NONCE']}'",
   style_src: "'nonce-#{ENV['SCRIPT_NONCE']}' 'self'",
   img_src: "'self' data:",
