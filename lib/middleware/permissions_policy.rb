@@ -13,6 +13,7 @@ module Middleware
       headers["permissions-policy"] = SITE_POLICY if html?(headers) || javascript?(headers)
       headers["referrer-policy"] = "strict-origin-when-cross-origin"
       headers["strict-transport-security"] = "max-age=300; includeSubDomains; preload"
+      headers["cross-origin-embedder-policy"] = "require-corp"
       headers.delete "x-frame-options"
       headers.delete "x-xss-protection"
       [status, headers, body]
