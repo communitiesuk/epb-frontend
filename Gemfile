@@ -4,7 +4,7 @@ ruby "4.0.10"
 
 source "https://rubygems.org"
 
-gem "csv", "~> 3.3"
+gem "csv", "~> 3.4"
 gem "epb-auth-tools", "~> 1.2.1"
 gem "erubi", "~> 1.13.1"
 gem "i18n", "~> 1.15.2"
@@ -31,7 +31,7 @@ group :test do
   gem "rack-test", "~> 2.3.0"
   gem "rspec", "~>3.13"
   gem "selenium-webdriver", "~> 4.55"
-  gem "simplecov", "~>1.3.2"
+  gem "simplecov", "~>1.3.3"
   gem "timecop", "~> 0.9.12"
   gem "webdrivers", "~> 5.2.0"
   gem "webmock", "~> 5.1"
