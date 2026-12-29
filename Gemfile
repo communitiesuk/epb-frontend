@@ -34,5 +34,5 @@ group :test do
   gem "simplecov", "~>1.3.3"
   gem "timecop", "~> 0.9.12"
   gem "webdrivers", "~> 5.2.0"
-  gem "webmock", "~> 5.1"
+  gem "webmock", "~> 6.0"
 end
