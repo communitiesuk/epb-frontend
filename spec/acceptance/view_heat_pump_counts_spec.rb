@@ -3,7 +3,7 @@ describe "Acceptance::HeatPumpCounts" do
 
   describe "get find-energy-certificate/heat-pump-counts" do
     context "when the feature flag is on" do
-      before { Helper::Toggles.set_feature("frontend-show-heat-pump-counts", true) }
+      include_context "with feature flag", "frontend-show-heat-pump-counts"
 
       context "and the data warehouse api returns a 200 status" do
         it "returns a 200 status" do
@@ -24,10 +24,6 @@ describe "Acceptance::HeatPumpCounts" do
     end
 
     context "when the feature flag is off" do
-      before do
-        Helper::Toggles.set_feature("frontend-show-heat-pump-counts", false)
-      end
-
       it "returns a 404 status" do
         HeatPumpGateway::Stub.count_by_floor_area
         get "http://find-energy-certificate.epb-frontend/heat-pump-counts"

@@ -2,8 +2,6 @@ describe "Acceptance::ServiceUnavailable", type: :feature do
   include RSpecFrontendServiceMixin
 
   context "when service unavailable is off" do
-    before { Helper::Toggles.set_feature("frontend-maintenance-mode", false) }
-
     let(:response) do
       get "http://find-energy-certificate.epb-frontend"
     end
@@ -14,8 +12,7 @@ describe "Acceptance::ServiceUnavailable", type: :feature do
   end
 
   context "when service unavailable is on" do
-    before { Helper::Toggles.set_feature("frontend-maintenance-mode", true) }
-    after { Helper::Toggles.set_feature("frontend-maintenance-mode", false) }
+    include_context "with feature flag", "frontend-maintenance-mode"
 
     context "when visiting the home page" do
       let(:response) do

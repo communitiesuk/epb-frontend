@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "features": [
+    {
+      "name": "test-enabled-feature",
+      "type": "release",
+      "enabled": true,
+      "project": "default",
+      "strategies": [],
+      "variants": [],
+      "impressionData": false
+    },
+    {
+      "name": "test-disabled-feature",
+      "type": "release",
+      "enabled": false,
+      "project": "default",
+      "strategies": [],
+      "variants": [],
+      "impressionData": false
+    }
+  ]
+}

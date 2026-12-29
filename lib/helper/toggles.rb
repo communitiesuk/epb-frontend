@@ -2,26 +2,23 @@ require "unleash"
 
 module Helper
   class Toggles
-    def self.enabled?(toggle_name, default: false)
-      unless @unleash
-        Unleash.configure do |config|
-          config.url = ENV["EPB_UNLEASH_URI"]
-          config.app_name = "toggles-#{ENV['STAGE']}"
-          config.log_level = Logger::ERROR
-          config.custom_http_headers = { 'Authorization': ENV["EPB_UNLEASH_AUTH_TOKEN"] } if ENV["EPB_UNLEASH_AUTH_TOKEN"]
-        end
-
-        @unleash = Unleash::Client.new
+    class << self
+      def enabled?(toggle_name, default: false)
+        client.enabled? toggle_name, nil, default
       end
 
-      enabled = @unleash.is_enabled? toggle_name, nil, default
-      yield if block_given? && enabled
+    private
 
-      enabled
-    end
-
-    def self.shutdown!
-      @unleash.shutdown! if @unleash
+      def client
+        @client ||= Unleash::Client.new(
+          url: ENV["EPB_UNLEASH_URI"],
+          app_name: "toggles-#{ENV['STAGE']}",
+          log_level: ENV.fetch("APP_ENV", "development") == "development" ? Logger::WARN : Logger::ERROR,
+          disable_client: ENV["APP_ENV"] == "test",
+          bootstrap_config: Unleash::Bootstrap::Configuration.new,
+          custom_http_headers: { 'Authorization': ENV["EPB_UNLEASH_AUTH_TOKEN"] },
+        )
+      end
     end
   end
 end

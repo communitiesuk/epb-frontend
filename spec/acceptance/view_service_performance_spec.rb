@@ -84,9 +84,7 @@ describe "Acceptance::ServicePerformance", type: :feature do
       end
 
       context "when there are a data points for Average CO2 emission and the toggle is enabled" do
-        before do
-          Helper::Toggles.set_feature("frontend-show-average-co2-emission", true)
-        end
+        include_context "with feature flag", "frontend-show-average-co2-emission"
 
         it "the tables for SAP and RdSAP have the expected table header" do
           expect(response.body).to have_css("#sap-all table.govuk-table th.average-co2-emission", text: "Average CO2/sqm emissions")
@@ -106,10 +104,6 @@ describe "Acceptance::ServicePerformance", type: :feature do
       end
 
       context "when there are a data points for Average CO2 emission and the toggle is not enabled" do
-        before do
-          Helper::Toggles.set_feature("frontend-show-average-co2-emission", false)
-        end
-
         it "the table do not have the avg co2 headers" do
           expect(response.body).to have_no_css("table.govuk-table th.average-co2-emission")
         end
