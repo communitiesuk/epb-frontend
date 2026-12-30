@@ -5,10 +5,13 @@ phases:
     commands:
       - aws --version
       - docker login -u AWS -p $(aws ecr get-login-password --region $AWS_DEFAULT_REGION) $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
+      - export $(printf "AWS_ACCESS_KEY_ID=%s AWS_SECRET_ACCESS_KEY=%s AWS_SESSION_TOKEN=%s" $(aws sts assume-role --role-arn arn:aws:iam::$AWS_ACCOUNT_ID:role/ci-server --role-session-name MySessionName --query "Credentials.[AccessKeyId,SecretAccessKey,SessionToken]" --output text))
+      - aws sts get-caller-identity
 
   build:
     commands:
       - echo Build started on `date`
+      - aws s3 cp ./public/static s3://$ASSET_BUCKET_NAME/static --recursive
       - echo Building the Docker image...
       - docker load --input ebpr-frontend-image.tar
       - docker tag ebpr-frontend-image:latest $DOCKER_IMAGE_URI:latest
