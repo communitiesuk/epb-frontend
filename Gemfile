@@ -31,7 +31,7 @@ group :test do
   gem "rack-test", "~> 2.3.0"
   gem "rspec", "~>3.13"
   gem "selenium-webdriver", "~> 4.55"
-  gem "simplecov", "~>1.3.3"
+  gem "simplecov", "~>1.4.0"
   gem "timecop", "~> 0.9.12"
   gem "webdrivers", "~> 5.2.0"
   gem "webmock", "~> 5.1"
